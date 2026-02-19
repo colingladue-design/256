@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>256 — The Dice Game</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Score panels ─────────────────────────────────────────── -->
+  <div id="scores">
+    <div id="panel-0" class="player-panel">
+      <div class="player-name">Player 1</div>
+      <div class="player-score" id="score-0">0</div>
+      <div class="player-label">points</div>
+      <div class="rebuttal-badge" id="rebuttal-0"></div>
+    </div>
+    <div id="panel-1" class="player-panel">
+      <div class="player-name">Player 2</div>
+      <div class="player-score" id="score-1">0</div>
+      <div class="player-label">points</div>
+      <div class="rebuttal-badge" id="rebuttal-1"></div>
+    </div>
+  </div>
+
+  <!-- ── Main game area ───────────────────────────────────────── -->
+  <main id="game-area">
+
+    <div id="status-bar">
+      <span id="turn-header"></span>
+      <span id="turn-score"></span>
+    </div>
+
+    <!-- Toast shown briefly for bust / rebuttal events -->
+    <div id="toast"></div>
+
+    <!-- Six dice -->
+    <div id="dice-container"></div>
+
+    <!-- Combo selection buttons (shown during SELECTING phase) -->
+    <div id="combos-label"></div>
+    <div id="combos-container"></div>
+
+    <!-- Roll / Bank buttons -->
+    <div id="actions-container"></div>
+
+  </main>
+
+  <!-- ── Game-over overlay ─────────────────────────────────────── -->
+  <div id="game-over-overlay" class="hidden">
+    <div id="game-over-box">
+      <div id="winner-text"></div>
+      <div id="final-scores"></div>
+      <button id="play-again-btn" onclick="sendAction({type:'_restart'})">Play Again</button>
+    </div>
+  </div>
+
+  <script src="/static/game.js"></script>
+</body>
+</html>

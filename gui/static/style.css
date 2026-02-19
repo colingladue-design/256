@@ -1,0 +1,304 @@
+/* ── Reset & base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green-dark:   #145218;
+  --green-mid:    #1b6b20;
+  --green-light:  #237a29;
+  --green-active: #2a9432;
+  --gold:         #ffd700;
+  --cream:        #fffaeb;
+  --gray-die:     #606060;
+  --pip-dark:     #1c1c1c;
+  --pip-used:     #999;
+  --blue:         #3778b4;
+  --blue-hover:   #4a92d0;
+  --amber:        #b05a10;
+  --amber-hover:  #d07020;
+  --red:          #d03030;
+  --white:        #ffffff;
+  --text-muted:   #aaaaaa;
+  --radius-die:   10px;
+  --radius-btn:   8px;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--green-dark);
+  color: var(--white);
+  overscroll-behavior: none;
+}
+
+/* ── Score panels ───────────────────────────────────────────────────────── */
+#scores {
+  display: flex;
+  width: 100%;
+}
+
+.player-panel {
+  flex: 1;
+  background: var(--green-mid);
+  padding: 12px 8px;
+  text-align: center;
+  border-bottom: 2px solid var(--green-light);
+  transition: background 0.2s;
+}
+
+.player-panel.active {
+  background: var(--green-active);
+  border-bottom: 3px solid var(--gold);
+}
+
+.player-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.player-panel.active .player-name {
+  color: var(--gold);
+}
+
+.player-score {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.player-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rebuttal-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--red);
+  min-height: 1.2em;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Main game area ─────────────────────────────────────────────────────── */
+#game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 24px;
+  gap: 14px;
+  min-height: calc(100vh - 130px);
+}
+
+/* ── Status bar ─────────────────────────────────────────────────────────── */
+#status-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+#turn-header {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+#turn-score {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────── */
+#toast {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--red);
+  min-height: 1.4em;
+  text-align: center;
+  animation: none;
+}
+
+#toast.show {
+  animation: fadeout 2.2s ease forwards;
+}
+
+@keyframes fadeout {
+  0%   { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── Dice ───────────────────────────────────────────────────────────────── */
+#dice-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 290px;
+}
+
+@media (min-width: 480px) {
+  #dice-container {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 520px;
+  }
+}
+
+.die {
+  aspect-ratio: 1;
+  background: var(--cream);
+  border-radius: var(--radius-die);
+  border: 2px solid #444;
+  position: relative;
+}
+
+.die.used {
+  background: var(--gray-die);
+  border-color: #333;
+}
+
+/* Pips are absolutely positioned inside .die */
+.pip {
+  position: absolute;
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+  background: var(--pip-dark);
+  transform: translate(-50%, -50%);
+}
+
+.die.used .pip {
+  background: var(--pip-used);
+}
+
+/* Named pip positions (top/mid/bottom × left/center/right) */
+.pip-tl { top: 27%; left: 27%; }
+.pip-tr { top: 27%; left: 73%; }
+.pip-ml { top: 50%; left: 27%; }
+.pip-c  { top: 50%; left: 50%; }
+.pip-mr { top: 50%; left: 73%; }
+.pip-bl { top: 73%; left: 27%; }
+.pip-br { top: 73%; left: 73%; }
+
+/* ── Combo label ────────────────────────────────────────────────────────── */
+#combos-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  padding-left: 2px;
+}
+
+/* ── Combo + action buttons ─────────────────────────────────────────────── */
+#combos-container,
+#actions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+}
+
+#actions-container {
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+}
+
+button {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active { transform: scale(0.97); }
+
+/* Roll button */
+.btn-roll {
+  background: var(--blue);
+}
+.btn-roll:hover { background: var(--blue-hover); }
+
+/* Bank button */
+.btn-bank {
+  background: var(--blue);
+  flex: 1;
+}
+.btn-bank:hover { background: var(--blue-hover); }
+
+/* Roll again button */
+.btn-roll-again {
+  background: var(--amber);
+  flex: 1;
+}
+.btn-roll-again:hover { background: var(--amber-hover); }
+
+/* Combo buttons */
+.btn-combo {
+  background: var(--amber);
+  text-align: left;
+  padding: 0 16px;
+}
+.btn-combo:hover { background: var(--amber-hover); }
+
+/* Play again */
+#play-again-btn {
+  background: var(--blue);
+  max-width: 240px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+#play-again-btn:hover { background: var(--blue-hover); }
+
+/* ── Game-over overlay ──────────────────────────────────────────────────── */
+#game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#game-over-overlay.hidden { display: none; }
+
+#game-over-box {
+  background: var(--green-mid);
+  border: 2px solid var(--green-light);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#winner-text {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+#final-scores {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
